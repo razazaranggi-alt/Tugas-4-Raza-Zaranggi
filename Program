@@ -1,0 +1,32 @@
+#include <iostream>
+using namespace std;
+
+// Jika cariPertama = true -> cari batas kiri. Jika false -> cari batas kanan.
+int cariBatas(int arr[], int n, int target, bool cariPertama) {
+    int low = 0, high = n - 1, hasil = -1;
+    while (low <= high) {
+        int mid = low + (high - low) / 2;
+        if (arr[mid] == target) {
+            hasil = mid;
+            if (cariPertama) high = mid - 1; // Geser kiri
+            else low = mid + 1;              // Geser kanan
+        } else if (arr[mid] < target) {
+            low = mid + 1;
+        } else {
+            high = mid - 1;
+        }
+    }
+    return hasil;
+}
+
+int main() {
+    int data[] = {2, 4, 4, 4, 7, 9, 9, 12, 15};
+    int n = sizeof(data) / sizeof(data[0]);
+    int target = 4;
+
+    int awal = cariBatas(data, n, target, true);
+    int jumlah = (awal == -1) ? 0 : (cariBatas(data, n, target, false) - awal + 1);
+
+    cout << "Jumlah kemunculan: " << jumlah << endl;
+    return 0;
+}
