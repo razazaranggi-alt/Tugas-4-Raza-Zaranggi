@@ -1,2 +1,2 @@
 # Tugas-4-Raza-Zaranggi
-Tugas  materi searching
+Kode ini menggunakan algoritma Binary Search untuk menghitung jumlah kemunculan suatu angka dalam array yang sudah terurut. Fungsi cariBatas() digunakan untuk mencari posisi kemunculan pertama (batas kiri) atau terakhir (batas kanan) dari angka target. Jika cariPertama bernilai true, pencarian dilanjutkan ke arah kiri, sedangkan jika false, pencarian dilanjutkan ke arah kanan. Pada fungsi main(), program mencari angka 4 dalam array, kemudian menghitung jumlah kemunculannya dengan rumus posisi terakhir dikurangi posisi pertama ditambah satu. Hasil akhirnya adalah Jumlah kemunculan: 3.
